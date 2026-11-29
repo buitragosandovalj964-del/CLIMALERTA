@@ -70,7 +70,19 @@ src/
 
 Datos: USGS y NASA EONET. Proyecto con fines informativos; ante una emergencia, sigue las indicaciones de las autoridades de tu país.
 
-## Despliegue en Vercel
+## Versión estática en GitHub Pages (gratis, sin Claude)
+
+El workflow `.github/workflows/pages.yml` publica automáticamente una versión estática en cada `push` a `main`:
+
+- **Sitio:** https://buitragosandovalj964-del.github.io/CLIMALERTA/
+- El navegador consulta USGS y NASA directamente (ambas permiten CORS), así que no hay servidor ni base de datos.
+- Los resúmenes son siempre la guía de seguridad predefinida: **no se llama a ninguna API de IA ni hay costo**.
+- No incluye alertas por correo ni historial (requieren servidor y PostgreSQL); esas pestañas se ocultan.
+- El modo se activa con `NEXT_PUBLIC_MODO_ESTATICO=true` y `NEXT_PUBLIC_RUTA_BASE=/CLIMALERTA` solo durante esa compilación; en local y en Vercel el proyecto sigue siendo la versión completa.
+
+Para probar la versión estática en tu equipo: elimina temporalmente `src/app/api`, ejecuta `npm run build` con esas variables y sirve la carpeta `out` dentro de una ruta `/CLIMALERTA/`.
+
+## Despliegue en Vercel (versión completa)
 
 1. **Base de datos en la nube:** crea un proyecto gratuito en [Neon](https://neon.tech) (o Supabase) y copia su cadena de conexión PostgreSQL (con `sslmode=require`).
 2. **Crear las tablas** desde tu equipo, apuntando a esa base:
