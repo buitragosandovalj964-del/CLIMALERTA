@@ -69,3 +69,20 @@ src/
 - Pruebas automatizadas.
 
 Datos: USGS y NASA EONET. Proyecto con fines informativos; ante una emergencia, sigue las indicaciones de las autoridades de tu país.
+
+## Despliegue en Vercel
+
+1. **Base de datos en la nube:** crea un proyecto gratuito en [Neon](https://neon.tech) (o Supabase) y copia su cadena de conexión PostgreSQL (con `sslmode=require`).
+2. **Crear las tablas** desde tu equipo, apuntando a esa base:
+   ```powershell
+   $env:DATABASE_URL="<cadena-de-neon>"
+   npm run bd:migrar
+   ```
+3. **Importar el repositorio** en [Vercel](https://vercel.com/new) (framework: Next.js, sin cambiar comandos).
+4. **Variables de entorno** en Vercel → Settings → Environment Variables:
+   - `DATABASE_URL`: la cadena de Neon.
+   - `ANTHROPIC_API_KEY`: opcional, para los resúmenes con Claude.
+   - `NEXT_PUBLIC_URL_SITIO`: la URL final (por ejemplo `https://climalerta.vercel.app`).
+5. Despliega. `postinstall` genera el cliente de Prisma automáticamente.
+
+> Antes de publicar con `ANTHROPIC_API_KEY`, añade un límite de peticiones a `/api/resumen` para evitar abusos y costos inesperados.
