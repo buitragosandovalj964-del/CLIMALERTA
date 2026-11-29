@@ -3,15 +3,16 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useTexture } from "@react-three/drei";
 import { SRGBColorSpace, Vector3, type ShaderMaterial, type Texture } from "three";
+import { rutaPublica } from "@/configuracion/entorno";
 import { fragmentoPlaneta, verticePlaneta } from "./shaders/shadersPlaneta";
 
 /** Dirección desde la Tierra hacia el sol (fija; la cámara orbita alrededor). */
 export const DIRECCION_SOL = new Vector3(5, 1.5, 3).normalize();
 
 const RUTAS_TEXTURAS = [
-  "/texturas/tierra-dia.jpg",
-  "/texturas/tierra-noche.jpg",
-  "/texturas/tierra-oceanos.png",
+  rutaPublica("/texturas/tierra-dia.jpg"),
+  rutaPublica("/texturas/tierra-noche.jpg"),
+  rutaPublica("/texturas/tierra-oceanos.png"),
 ];
 
 function configurarTexturas(texturas: Texture | Texture[]) {

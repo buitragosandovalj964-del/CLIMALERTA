@@ -3,8 +3,8 @@ import { Aparecer } from "./Aparecer";
 const PASOS = [
   { numero: "01", titulo: "Unifica", texto: "Consolida en una sola API los datos abiertos de USGS (sismos) y NASA EONET (incendios, volcanes, tormentas)." },
   { numero: "02", titulo: "Visualiza", texto: "Un globo 3D interactivo ubica cada evento sobre el planeta, con color por tipo y tamaño por severidad." },
-  { numero: "03", titulo: "Explica", texto: "Claude traduce cada evento a lenguaje simple y propone acciones concretas de seguridad." },
-  { numero: "04", titulo: "Avisa", texto: "Define un punto y un radio: el sistema guarda tu suscripción para alertarte de lo que ocurra cerca." },
+  { numero: "03", titulo: "Explica", texto: "Cada evento se traduce a lenguaje simple con acciones concretas de seguridad (la versión completa puede usar IA de Claude)." },
+  { numero: "04", titulo: "Avisa", texto: "En la versión completa, define un punto y un radio: el sistema guarda tu suscripción para alertarte de lo que ocurra cerca." },
 ];
 
 export function SeccionComoFunciona() {

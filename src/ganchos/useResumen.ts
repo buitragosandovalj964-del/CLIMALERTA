@@ -1,7 +1,9 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { MODO_ESTATICO } from "@/configuracion/entorno";
 import type { EventoClimatico } from "@/dominio/tipos";
+import { resumenPorReglas } from "@/servicios/servicioResumenReglas";
 
 interface EstadoResumen {
   texto: string | null;
@@ -16,6 +18,10 @@ export function useResumen() {
   const [estado, setEstado] = useState<EstadoResumen>(ESTADO_INICIAL);
 
   const solicitar = useCallback(async (evento: EventoClimatico) => {
+    if (MODO_ESTATICO) {
+      setEstado({ texto: resumenPorReglas(evento), origen: "reglas", cargando: false, error: null });
+      return;
+    }
     setEstado({ ...ESTADO_INICIAL, cargando: true });
     try {
       const respuesta = await fetch("/api/resumen", {

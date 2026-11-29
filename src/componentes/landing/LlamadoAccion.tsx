@@ -9,7 +9,7 @@ export function LlamadoAccion() {
         <p className="mx-auto mt-4 max-w-xl text-zinc-400">
           Gira el planeta, filtra por tipo de evento y pide una explicación de lo que ocurre en cualquier punto.
         </p>
-        <Link href="/monitor" className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-medium text-black transition hover:bg-sky-300">
+        <Link href="/monitor" prefetch={false} className="mt-8 inline-block rounded-full bg-white px-8 py-3 font-medium text-black transition hover:bg-sky-300">
           Abrir el monitor
         </Link>
       </Aparecer>

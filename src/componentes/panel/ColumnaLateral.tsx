@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { MODO_ESTATICO } from "@/configuracion/entorno";
 import type { CategoriaEvento, EventoClimatico } from "@/dominio/tipos";
 import { EstadisticasHistorial } from "./EstadisticasHistorial";
 import { FormularioAlerta } from "./FormularioAlerta";
@@ -8,11 +9,14 @@ import { PanelEventos } from "./PanelEventos";
 
 type Pestana = "eventos" | "alertas" | "historial";
 
-const PESTANAS: { id: Pestana; etiqueta: string }[] = [
+const TODAS_LAS_PESTANAS: { id: Pestana; etiqueta: string }[] = [
   { id: "eventos", etiqueta: "Eventos" },
   { id: "alertas", etiqueta: "Alertas" },
   { id: "historial", etiqueta: "Historial" },
 ];
+
+/** Alertas e historial requieren servidor y base de datos: no existen en la versión estática. */
+const PESTANAS = MODO_ESTATICO ? TODAS_LAS_PESTANAS.filter((pestana) => pestana.id === "eventos") : TODAS_LAS_PESTANAS;
 
 interface Propiedades {
   eventos: EventoClimatico[];

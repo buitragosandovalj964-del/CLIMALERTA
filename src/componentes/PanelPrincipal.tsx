@@ -60,7 +60,7 @@ export function PanelPrincipal() {
           alElegirPais={elegirPais}
         />
         <div className="pointer-events-none absolute left-6 top-6">
-          <Link href="/" className="pointer-events-auto text-xs text-zinc-500 hover:text-zinc-300">← Inicio</Link>
+          <Link href="/" prefetch={false} className="pointer-events-auto text-xs text-zinc-500 hover:text-zinc-300">← Inicio</Link>
           <h1 className="text-3xl font-semibold tracking-tight text-white">ClimaAlerta</h1>
           <p className="mt-1 max-w-xs text-sm text-zinc-400">
             Monitor global en tiempo casi real de sismos, incendios, tormentas y volcanes.

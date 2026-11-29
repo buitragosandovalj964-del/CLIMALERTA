@@ -30,7 +30,7 @@ export function Portada({ eventos }: Propiedades) {
       >
         <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-sky-300">
           <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-          {eventos.length} eventos activos ahora mismo
+          {eventos.length > 0 ? `${eventos.length} eventos activos ahora mismo` : "Conectando con USGS y NASA…"}
         </p>
         <h1 className="text-5xl font-semibold leading-[1.05] tracking-tight text-white md:text-7xl">
           El planeta nunca duerme.
@@ -39,11 +39,11 @@ export function Portada({ eventos }: Propiedades) {
           </span>
         </h1>
         <p className="mt-6 max-w-lg text-lg text-zinc-400">
-          Monitor global de sismos, incendios, tormentas y volcanes con datos abiertos de USGS y NASA, alertas por zona y guías de
-          seguridad explicadas con IA.
+          Monitor global de sismos, incendios, tormentas y volcanes con datos abiertos de USGS y NASA, buscador de países y guías de
+          seguridad para cada tipo de evento.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/monitor" className="rounded-full bg-sky-500 px-6 py-3 font-medium text-white transition hover:bg-sky-400">
+          <Link href="/monitor" prefetch={false} className="rounded-full bg-sky-500 px-6 py-3 font-medium text-white transition hover:bg-sky-400">
             Explorar el globo en vivo
           </Link>
           <a href="#como-funciona" className="rounded-full border border-white/15 px-6 py-3 text-zinc-200 transition hover:bg-white/10">

@@ -1,20 +1,12 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { ETIQUETAS_CATEGORIA } from "@/configuracion/categorias";
-import { RECOMENDACIONES_POR_CATEGORIA } from "@/configuracion/recomendaciones";
 import type { DatosResumen } from "@/validaciones/esquemaResumen";
+import { resumenPorReglas } from "./servicioResumenReglas";
 
 const MODELO_RESUMEN = "claude-haiku-5-5";
 
 export interface ResumenEvento {
   texto: string;
   origen: "ia" | "reglas";
-}
-
-function resumenPorReglas(evento: DatosResumen): string {
-  const magnitud = evento.magnitud !== undefined ? ` de magnitud ${evento.magnitud.toFixed(1)}` : "";
-  const encabezado = `${ETIQUETAS_CATEGORIA[evento.categoria]}${magnitud} cerca de ${evento.titulo} (severidad ${evento.severidad}).`;
-  const pasos = RECOMENDACIONES_POR_CATEGORIA[evento.categoria].map((paso) => `• ${paso}`).join("\n");
-  return `${encabezado}\n\n${pasos}`;
 }
 
 async function resumenConClaude(evento: DatosResumen): Promise<string> {

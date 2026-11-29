@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { rutaPublica } from "@/configuracion/entorno";
 import type { Pais, PuntoGeografico } from "@/dominio/paises";
 
 interface CaracteristicaPais {
@@ -29,7 +30,7 @@ export function usePaises() {
 
   useEffect(() => {
     const controlador = new AbortController();
-    fetch("/datos/paises.geojson", { signal: controlador.signal })
+    fetch(rutaPublica("/datos/paises.geojson"), { signal: controlador.signal })
       .then((respuesta) => respuesta.json() as Promise<{ features: CaracteristicaPais[] }>)
       .then((datos) =>
         setPaises(
